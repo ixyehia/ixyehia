@@ -54,6 +54,8 @@ def fetch():
     langs = {}
     repos = u["repositories"]["nodes"]
     for r in repos:
+        if r["name"].lower() == USER.lower():
+            continue
         edges = [e for e in r["languages"]["edges"] if e["node"]["name"] not in HIDE]
         size = sum(e["size"] for e in edges)
         for e in edges:
